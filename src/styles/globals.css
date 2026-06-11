@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- Theme tokens (VS Code-inspired) ---- */
+:root,
+[data-theme="dark"] {
+  --ade-bg: #1e1e1e;
+  --ade-bg-elevated: #252526;
+  --ade-bg-panel: #181818;
+  --ade-bg-hover: #2a2d2e;
+  --ade-bg-active: #37373d;
+  --ade-border: #2b2b2b;
+  --ade-fg: #cccccc;
+  --ade-fg-muted: #858585;
+  --ade-accent: #0e639c;
+  --ade-accent-fg: #ffffff;
+  --ade-success: #4ec9b0;
+  --ade-warning: #cca700;
+  --ade-danger: #f14c4c;
+}
+
+[data-theme="light"] {
+  --ade-bg: #ffffff;
+  --ade-bg-elevated: #f3f3f3;
+  --ade-bg-panel: #f8f8f8;
+  --ade-bg-hover: #e8e8e8;
+  --ade-bg-active: #e4e6f1;
+  --ade-border: #e0e0e0;
+  --ade-fg: #333333;
+  --ade-fg-muted: #6e6e6e;
+  --ade-accent: #005fb8;
+  --ade-accent-fg: #ffffff;
+  --ade-success: #1a7f64;
+  --ade-warning: #b8870b;
+  --ade-danger: #d13438;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--ade-bg);
+  color: var(--ade-fg);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(121, 121, 121, 0.4);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(121, 121, 121, 0.7);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Dockview theme bridge */
+.dockview-theme-ade {
+  --dv-background-color: var(--ade-bg);
+  --dv-paneview-active-outline-color: var(--ade-accent);
+  --dv-tabs-and-actions-container-background-color: var(--ade-bg-elevated);
+  --dv-activegroup-visiblepanel-tab-background-color: var(--ade-bg);
+  --dv-inactivegroup-visiblepanel-tab-background-color: var(--ade-bg-elevated);
+  --dv-tab-divider-color: var(--ade-border);
+  --dv-separator-border: var(--ade-border);
+  --dv-group-view-background-color: var(--ade-bg);
+}
+
+.allow-select,
+.allow-select * {
+  user-select: text;
+}
